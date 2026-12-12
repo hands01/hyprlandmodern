@@ -1,0 +1,85 @@
+/* Control Center Rofi Theme */
+
+* {
+    /* Catppuccin Mocha Palette - Change hex codes to match your rice */
+    bg:             #1e1e2e;
+    bg-alt:         #313244;
+    fg:             #cdd6f4;
+    accent:         #89b4fa;
+    urgent:         #f38ba8;
+
+    background-color: transparent;
+    text-color:       @fg;
+    font:             "JetBrainsMono Nerd Font 11";
+}
+
+window {
+    /* Anchored top-right under Waybar */
+    location:         northeast;
+    anchor:           northeast;
+    x-offset:         -12px;
+    y-offset:         45px;
+    width:            420px;
+
+    background-color: @bg;
+    border:           2px;
+    border-color:     @accent;
+    border-radius:    16px;
+    padding:          16px;
+}
+
+mainbox {
+    spacing:          12px;
+    children:         [ "message", "listview" ];
+    /* Note: inputbar is hidden so it looks like a widget, not a search launcher */
+}
+
+/* Top Banner (Date, Time, Battery) */
+message {
+    background-color: @bg-alt;
+    border-radius:    12px;
+    padding:          14px;
+}
+
+textbox {
+    horizontal-align: 0.5;
+    vertical-align:   0.5;
+    text-color:       @accent;
+    font:             "JetBrainsMono Nerd Font Bold 11";
+}
+
+/* 2-Column Grid for Toggles & Sub-Menus */
+listview {
+    columns:          2;
+    lines:            3;
+    spacing:          10px;
+    cycle:            true;
+    dynamic:          true;
+    layout:           vertical;
+}
+
+element {
+    background-color: @bg-alt;
+    border-radius:    12px;
+    padding:          14px 12px;
+    orientation:      horizontal;
+    spacing:          10px;
+}
+
+element-text {
+    vertical-align:   0.5;
+    horizontal-align: 0.0;
+    cursor:           pointer;
+}
+
+/* Highlighted / Hover State */
+element selected.normal {
+    background-color: @accent;
+    text-color:       @bg;
+}
+
+element-text selected.normal {
+    text-color:       @bg;
+    font:             "JetBrainsMono Nerd Font Bold 11";
+}
+
